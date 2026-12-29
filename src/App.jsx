@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ProjectDetail from "./ProjectDetail";
 
-const projects = [
+export const projects = [
   {
     id: "drawry", number: "01", name: "Drawry", category: "AI SERVICE PLANNING",
     title: "일상의 기록을 개인화된 시각 경험으로",
@@ -8,6 +9,8 @@ const projects = [
     role: "LLM 및 AI 기능 기획·개발",
     contribution: ["일기 분석 및 핵심 키워드 추출 프롬프트 설계", "원문에 없는 사건이나 감정이 생성되지 않도록 제약 조건 설계", "사용자 선택 그림체를 반영한 이미지 생성 프롬프트 구성", "주간 일기 분석과 4개 장면 스토리 구성", "Backend·Frontend API 연동 및 예외 처리"],
     insight: "생성형 AI의 가능성을 사용자에게 의미 있는 경험으로 연결하려면 모델의 출력뿐 아니라 입력 데이터의 맥락과 결과의 일관성까지 설계해야 한다는 점을 배웠습니다.",
+    flow: ["일기 작성", "LLM 분석·키워드 추출", "그림체 반영 프롬프트", "일러스트 생성"],
+    highlight: "모델의 출력뿐 아니라 입력 데이터의 맥락과 결과의 일관성까지",
     stack: "Python · FastAPI · React · OpenAI API · Cloudflare Workers AI · Supabase"
   },
   {
@@ -36,15 +39,6 @@ const projects = [
     contribution: ["Cafe24 SmartDesign 기반 페이지 구현", "상품 카테고리와 컬렉션 구조 반영", "온라인 상품 탐색을 위한 웹페이지 구성"],
     insight: "이커머스는 상품을 나열하는 화면을 넘어 카테고리와 컬렉션을 통해 상품을 탐색하도록 구성되는 디지털 서비스라는 점을 경험했습니다.",
     stack: "Cafe24 SmartDesign"
-  },
-  {
-    id: "zara", number: "05", name: "ZARA Case Study", category: "CUSTOMER EXPERIENCE",
-    title: "고객의 문제를 끝까지 해결하다",
-    summary: "반복 방문에도 해결되지 않았던 고객의 컴플레인을 매장과 본사의 입장을 조율해 해결한 경험.",
-    role: "Customer Problem Solving",
-    contribution: ["고객이 겪은 불편과 기존 방문 과정 파악", "매장 책임자와 본사 담당자 사이 해결 방안 조율", "고객에게 가능한 해결 방안을 설명하고 동의 확인", "고객 컴플레인 해결"],
-    insight: "문제 해결은 책임을 나누는 것이 아니라 해결을 위해 먼저 움직이는 것에서 시작됩니다. 고객의 관점에서 문제를 바라보고 서로 다른 입장을 조율하는 자세를 배웠습니다.",
-    stack: "Customer Insight · Problem Solving · Communication"
   }
 ];
 
@@ -57,7 +51,7 @@ const experiences = [
 function Header({ page, setPage }) {
   const [open, setOpen] = useState(false);
   const nav = ["HOME", "ABOUT", "PROJECTS", "EXPERIENCE", "CONTACT"];
-  const go = (item) => { setPage(item); setOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const go = (item) => { setPage(item); setOpen(false); window.scrollTo({ top: 0, behavior: "auto" }); };
   return <>
     <header className="header">
       <button className="wordmark" onClick={() => go("HOME")} aria-label="Home">PORTFOLIO<span>.</span></button>
@@ -80,29 +74,83 @@ function SectionHeading({ eyebrow, title, text }) {
 }
 
 // Set a project image URL here when a screenshot is available.
-const projectImages = {};
+const projectImages = { drawry: import.meta.env.BASE_URL + "images/drawry.png", "5tory": import.meta.env.BASE_URL + "images/5tory.png", skin: import.meta.env.BASE_URL + "images/ai-skin-analysis.png", perenni: import.meta.env.BASE_URL + "images/perenni.png" };
 
 function ProjectVisual({ project }) {
   const src = projectImages[project.id];
-  return <div className={`project-visual visual-${project.id}`}>
-    {src ? <img src={src} alt={`${project.name} 프로젝트 화면`} /> :
-      <div className="visual-art" aria-hidden="true">
-        <div className="art-sheet"><span>{project.category}</span><div className="art-lines"><i/><i/><i/></div></div>
-        <div className="art-front"><small>PROJECT {project.number}</small><b>{project.name}</b></div>
-      </div>}
+  return <div className="project-visual">
+    <div className="browser-frame">
+      <div className="browser-bar" aria-hidden="true"><i/><i/><i/><span>{project.name}</span></div>
+      {src ? <img src={src} alt={`${project.name} 프로젝트 화면`} /> :
+        <div className="image-placeholder"><span>SCREENSHOT</span><p>이미지 입력 필요</p></div>}
+    </div>
   </div>;
 }
 
+// Only verified project details are shown. Fill these fields when results are available.
+const projectNotes = {
+  drawry: { problem: "일기 원문에 없는 사건이나 감정이 생성될 수 있는 문제", solution: "일기 분석과 생성 제약 조건을 설계해 개인화된 이미지와 주간 4컷 만화로 연결했습니다." },
+  "5tory": { problem: "[입력 필요]", solution: "릴스 업로드, 재생, 좋아요와 댓글 기능을 구현했습니다." },
+  skin: { problem: "[입력 필요]", solution: "ResNet 기반 이미지 분류 모델을 학습하고 성능을 분석했습니다." },
+  perenni: { problem: "[입력 필요]", solution: "Cafe24 SmartDesign에서 상품 카테고리와 컬렉션 구조를 반영했습니다." }
+};
+
 function ProjectCard({ project, onClick, featured = false }) {
-  return <button className={`project-card ${featured ? "featured" : ""}`} onClick={() => onClick(project)}>
+  const notes = projectNotes[project.id];
+  return <article className={`project-card project-row ${featured ? "featured" : ""}`}>
     <ProjectVisual project={project}/>
     <div className="project-card-copy">
-      <div className="project-meta"><span>PROJECT {project.number} / {project.category}</span><span aria-hidden="true">↗</span></div>
-      <h3>{project.name}</h3><strong className="project-subtitle">{project.id === "drawry" ? "AI 그림 일기 서비스" : project.id === "5tory" ? "SNS 플랫폼 및 릴스 기능 구현" : project.id === "skin" ? "AI 이미지 분류 기반 피부 분석 프로젝트" : project.title}</strong>
-      <p>{featured ? ({drawry: "LLM을 활용해 사용자의 일기를 분석하고 개인화된 이미지와 주간 4컷 만화를 생성하는 AI 서비스.", "5tory": "SNS의 콘텐츠 생성부터 소비와 상호작용까지 이어지는 사용자 경험을 구현한 프로젝트.", skin: "ResNet 기반 이미지 분류 모델 학습과 성능 분석을 통해 AI 기술을 서비스에 연결한 프로젝트."}[project.id]) : project.summary}</p>
-      <div className="project-role"><span>MY ROLE</span>{project.id === "5tory" ? "릴스 기능 전체 개발 및 관련 DB·Frontend 구현" : project.role}</div>
+      <div className="project-meta">PROJECT {project.number} / {project.category}</div>
+      <h3>{project.name}</h3><p className="project-subtitle">{project.title}</p>
+      <dl className="project-facts">
+        <div><dt>문제</dt><dd>{notes.problem}</dd></div>
+        <div><dt>해결</dt><dd>{notes.solution}</dd></div>
+        <div><dt>내 역할</dt><dd>{project.role}</dd></div>
+        <div><dt>결과</dt><dd>[입력 필요]</dd></div>
+      </dl>
+      <div className="tech-tags">{project.stack.split(" · ").map(t => <span key={t}>{t}</span>)}</div>
+      <button className="text-link project-open" onClick={() => onClick(project)}>프로젝트 상세 보기 ↗</button>
     </div>
-  </button>;
+  </article>;
+}
+
+function MotionSection({ children, className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.08 });
+    el.classList.add("reveal");
+    observer.observe(el);
+    return () => { observer.disconnect(); el.classList.remove("reveal", "is-visible"); };
+  }, []);
+  return <div ref={ref} className={className}>{children}</div>;
+}
+
+function ProfileCard() {
+  const ref = useRef(null);
+  const tilt = e => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    ref.current.style.setProperty("--tilt-x", `${-(e.clientY - box.top - box.height / 2) / box.height * 8}deg`);
+    ref.current.style.setProperty("--tilt-y", `${(e.clientX - box.left - box.width / 2) / box.width * 8}deg`);
+  };
+  const reset = () => {
+    ref.current?.style.removeProperty("--tilt-x");
+    ref.current?.style.removeProperty("--tilt-y");
+  };
+  return <div className="profile-card" ref={ref} onPointerMove={tilt} onPointerLeave={reset}>
+    <span className="profile-role">서비스 기획 · AI/디지털 서비스 구현</span>
+    <span className="profile-name">[최병일:CBI]</span>
+    <h1>최초의 기획은 <mark>나 자신</mark>이다.</h1>
+    <p>나를 이해하고, 가능성을 발견하며, 나만의 가치를 설계합니다.</p>
+    <span className="profile-keywords">INSIGHT × STRATEGY × TECHNOLOGY</span>
+  </div>;
 }
 
 const processSteps = [
@@ -115,12 +163,7 @@ const processSteps = [
 function Home({ setPage, openProject }) {
   return <main className="home-main">
     <section className="hero">
-      <div className="profile-card">
-        <span className="profile-role">서비스 기획 · AI/디지털 서비스 구현</span>
-        <h1>최초의 기획은<br className="mobile-break"/> 나 자신이다.</h1>
-        <p>나를 이해하고, 가능성을 발견하며, 나만의 가치를 설계합니다.</p>
-        <span className="profile-keywords">INSIGHT × STRATEGY × TECHNOLOGY</span>
-      </div>
+      <ProfileCard/>
       <div className="hero-process">
         <div className="process-label">PLANNING PROCESS</div>
         <div className="process-grid">{processSteps.map(([en, ko, desc], i) =>
@@ -128,15 +171,46 @@ function Home({ setPage, openProject }) {
         )}</div>
       </div>
     </section>
-    <section className="section projects-home">
+    <MotionSection><section className="section projects-home">
       <SectionHeading eyebrow="01 / SELECTED WORKS" title="Selected Projects" text="문제를 발견하고 기술을 활용해 서비스로 연결한 대표 프로젝트입니다."/>
       <div className="featured-grid">{projects.slice(0,3).map(p => <ProjectCard key={p.id} project={p} featured onClick={openProject}/>)}</div>
       <div className="section-action"><button className="text-link" onClick={() => setPage("PROJECTS")}>ALL PROJECTS ↗</button></div>
     </section>
-    <section className="intro-strip"><span className="eyebrow">02 / ABOUT</span><div><h2>사람을 이해하고,<br/>가능성을 설계합니다.</h2><p>고객의 니즈를 발견하고 문제의 본질을 파악합니다. 시장과 데이터를 바탕으로 방향을 설정하고, 기술을 활용해 실현 가능한 상품과 서비스를 기획합니다.</p><button className="text-link" onClick={() => setPage("ABOUT")}>MORE ABOUT ME ↗</button></div></section>
-    <section className="experience-band"><span className="eyebrow light">03 / EXPERIENCE</span><h2>People, Problems<br/><em>& Possibilities.</em></h2><div className="experience-logos">{experiences.map(e => <div key={e.company}><b>{e.company}</b><small>{e.period}</small></div>)}</div><button className="light-link" onClick={() => setPage("EXPERIENCE")}>VIEW EXPERIENCE ↗</button></section>
+    </MotionSection>
+    <MotionSection><section className="intro-strip"><span className="eyebrow">02 / ABOUT</span><div><h2>사람을 이해하고,<br/>가능성을 설계합니다.</h2><p>고객의 니즈를 발견하고 문제의 본질을 파악합니다. 시장과 데이터를 바탕으로 방향을 설정하고, 기술을 활용해 실현 가능한 상품과 서비스를 기획합니다.</p><button className="text-link" onClick={() => setPage("ABOUT")}>MORE ABOUT ME ↗</button></div><ValueCards/></section>
+    </MotionSection>
+    <MotionSection><section className="experience-band"><span className="eyebrow light">03 / EXPERIENCE</span><h2>People, Problems<br/><em>& Possibilities.</em></h2><ExperienceTimeline compact/> <button className="light-link" onClick={() => setPage("EXPERIENCE")}>VIEW EXPERIENCE ↗</button></section>
+    </MotionSection>
     <ContactPreview setPage={setPage}/>
   </main>;
+}
+
+const values = [
+  ["Insight", "고객의 니즈와 시장 변화에서 기회를 발견합니다."],
+  ["Strategy", "문제의 본질을 정의하고 서비스의 방향을 설계합니다."],
+  ["Technology", "데이터와 AI를 활용해 기획을 실제 서비스로 연결합니다."]
+];
+
+function ValueCards() {
+  return <div className="value-grid">{values.map(([title, desc], i) =>
+    <div className="value-card" key={title}><span>0{i+1}</span><h3>{title}</h3><p>{desc}</p></div>
+  )}</div>;
+}
+
+function ExperienceTimeline({ compact = false }) {
+  return <div className="timeline">{experiences.map((e,i) =>
+    <article className="timeline-item" key={e.company}>
+      <div className="timeline-index">0{i+1}</div>
+      <div><span className="eyebrow">{e.period} · {e.role}</span><h3>{e.company}</h3>
+        {!compact && <><p>{e.desc}</p><small>{e.tags}</small></>}
+        <div className="learning"><b>현장에서 배운 것</b><span>[입력 필요]</span></div>
+        {!compact && i === 0 && <details className="case-link"><summary>고객의 문제를 끝까지 해결하다</summary>
+          <p>반복 방문에도 해결되지 않았던 고객의 컴플레인을 매장과 본사의 입장을 조율해 해결한 경험.</p>
+          <ul><li>고객이 겪은 불편과 기존 방문 과정 파악</li><li>매장 책임자와 본사 담당자 사이 해결 방안 조율</li><li>고객에게 가능한 해결 방안을 설명하고 동의 확인</li><li>고객 컴플레인 해결</li></ul>
+        </details>}
+      </div>
+    </article>
+  )}</div>;
 }
 
 function About() {
@@ -149,6 +223,7 @@ function About() {
     ["06","AI & Digital Technology","기술 가능성을 실제 사용자 경험과 서비스에 연결"]
   ];
   return <main className="page-shell about-page"><div className="page-top"><span className="eyebrow">ABOUT / 01</span><h1>사람을 이해하고,<br/><em>가능성을 설계합니다.</em></h1><p className="lead">고객의 니즈를 발견하고 데이터와 기술을 활용해 실현 가능한 상품과 서비스를 기획합니다.</p></div>
+    <ValueCards/>
     <section className="content-section philosophy"><span className="eyebrow">PLANNING PHILOSOPHY</span><div><h2>문제의 본질에서<br/>새로운 가치를 찾습니다.</h2><p>눈앞에 드러난 현상에만 집중하지 않습니다. 고객과 시장을 깊이 이해하고 문제의 근본적인 원인을 찾아, 실현 가능한 해결책으로 연결하는 것이 제가 생각하는 기획입니다.</p><div className="process-line">{["UNDERSTAND","DEFINE","SOLVE"].map((x,i)=><div key={x}><small>0{i+1}</small><b>{x}</b></div>)}</div></div></section>
     <section className="content-section"><span className="eyebrow">CORE COMPETENCIES</span><div className="skills-list">{skills.map(s=><div className="skill-row" key={s[0]}><small>{s[0]}</small><h3>{s[1]}</h3><p>{s[2]}</p></div>)}</div></section>
     <section className="content-section work-process"><span className="eyebrow">WORK PROCESS</span><div className="process-cards">{[["01","RESEARCH","시장·고객 조사"],["02","ANALYZE","데이터 및 문제 분석"],["03","STRATEGIZE","방향과 전략 수립"],["04","PLAN","상품·서비스 구체화"],["05","VALIDATE","실행 결과 및 개선점 검증"]].map(x=><div key={x[0]}><small>{x[0]}</small><b>{x[1]}</b><p>{x[2]}</p></div>)}</div></section>
@@ -160,22 +235,8 @@ function Projects({ openProject }) {
   return <main className="page-shell"><div className="page-top"><span className="eyebrow">PROJECTS / 02</span><h1>Ideas into<br/><em>Experiences.</em></h1><p className="lead">고객과 사용자의 문제를 이해하고, 데이터와 기술을 활용해 서비스로 연결한 프로젝트입니다.</p></div><div className="project-list">{projects.map(p=><ProjectCard key={p.id} project={p} onClick={openProject}/>)}</div></main>;
 }
 
-function ProjectDetail({ project, back, openProject }) {
-  const index = projects.findIndex(p => p.id === project.id);
-  return <main className="page-shell detail-page"><button className="back-link" onClick={back}>← ALL PROJECTS</button><div className="page-top"><span className="eyebrow">{project.number} / {project.category}</span><h1>{project.name}<br/><em>{project.title}</em></h1><p className="lead">{project.summary}</p><div className="detail-role"><span>MY ROLE</span><b>{project.role}</b></div></div>
-    <section className="content-section"><span className="eyebrow">PROJECT OVERVIEW</span><div><h2>{project.title}</h2><p>{project.summary}</p></div></section>
-    <section className="content-section"><span className="eyebrow">MY CONTRIBUTION</span><div className="contribution-list">{project.contribution.map((c,i)=><div key={c}><small>0{i+1}</small><p>{c}</p></div>)}</div></section>
-    <section className="content-section"><span className="eyebrow">TECHNOLOGY & TOOLS</span><div className="stack-line">{project.stack}</div></section>
-    <section className="detail-insight"><span className="eyebrow light">OUTCOME & INSIGHT</span><h2>{project.insight}</h2></section>
-    <div className="detail-navigation">
-      <button className="back-link" onClick={back}>← BACK TO PROJECTS</button>
-      <button className="back-link" onClick={() => openProject(projects[(index + 1) % projects.length])}>NEXT PROJECT / {projects[(index + 1) % projects.length].name} →</button>
-    </div>
-  </main>;
-}
-
-function Experience({ openProject }) {
-  return <main className="page-shell"><div className="page-top"><span className="eyebrow">EXPERIENCE / 03</span><h1>Understanding<br/><em>People & Business.</em></h1><p className="lead">현장에서 고객을 만나고 운영 과정을 경험하며 문제를 발견하고 해결하는 관점을 배웠습니다.</p></div><div className="timeline">{experiences.map((e,i)=><article className="timeline-item" key={e.company}><div className="timeline-index">0{i+1}</div><div><span className="eyebrow">{e.period} · {e.role}</span><h2>{e.company}</h2><p>{e.desc}</p><small>{e.tags}</small>{i===0&&<div className="case-link"><b>FEATURED CASE</b><p>고객의 문제를 끝까지 해결하다.</p><button className="text-link" onClick={() => openProject(projects.find(p => p.id === "zara"))}>ZARA CASE STUDY ↗</button></div>}</div></article>)}</div></main>;
+function Experience() {
+  return <main className="page-shell"><div className="page-top"><span className="eyebrow">EXPERIENCE / 03</span><h1>Understanding<br/><em>People & Business.</em></h1><p className="lead">현장에서 고객을 만나고 운영 과정을 경험하며 문제를 발견하고 해결하는 관점을 배웠습니다.</p></div><ExperienceTimeline/></main>;
 }
 
 function ContactPreview({ setPage }) {
@@ -183,7 +244,7 @@ function ContactPreview({ setPage }) {
 }
 
 function Contact() {
-  return <main className="contact-page"><span className="eyebrow light">CONTACT / 04</span><h1>Let's create<br/><em>something meaningful.</em></h1><p>새로운 가능성을 함께 설계할 기회를 기다립니다.</p><div className="contact-links"><a href="https://github.com/vpfjt567" target="_blank" rel="noreferrer">GITHUB ↗ <small>github.com/vpfjt567</small></a><div>EMAIL <small>연락처 추후 등록</small></div></div></main>;
+  return <main className="contact-page"><span className="eyebrow light">CONTACT / 04</span><h1>Let's create<br/><em>something meaningful.</em></h1><p>새로운 가능성을 함께 설계할 기회를 기다립니다.</p><div className="contact-links"><a href="https://github.com/vpfjt567" target="_blank" rel="noreferrer">GITHUB ↗ </a></div></main>;
 }
 
 export default function App() {
@@ -196,9 +257,18 @@ export default function App() {
     {page === "HOME" && <Home setPage={navigate} openProject={openProject}/>}
     {page === "ABOUT" && <About/>}
     {page === "PROJECTS" && <Projects openProject={openProject}/>}
-    {page === "PROJECT_DETAIL" && selectedProject && <ProjectDetail project={selectedProject} back={goBack} openProject={openProject}/>}
-    {page === "EXPERIENCE" && <Experience openProject={openProject}/>}
+    {page === "PROJECT_DETAIL" && selectedProject && <ProjectDetail key={selectedProject.id} project={selectedProject} image={projectImages[selectedProject.id]}
+      previous={projects[projects.findIndex(p => p.id === selectedProject.id) - 1]}
+      next={projects[(projects.findIndex(p => p.id === selectedProject.id) + 1) % projects.length]}
+      back={goBack} openProject={openProject}/>}
+    {page === "EXPERIENCE" && <Experience/>}
     {page === "CONTACT" && <Contact/>}
     <Footer setPage={navigate}/>
   </>;
 }
+
+
+
+
+
+
