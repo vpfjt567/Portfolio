@@ -93,7 +93,3 @@ copyButton.addEventListener('click', async () => {
     flash(copyButton, '주소를 선택해 복사해 주세요');
   }
 });
-
-/* 이력서 PDF가 준비되면 index.html의 안내대로 링크로 바꾸면 된다 */
-const resume = document.getElementById('resume');
-resume?.addEventListener('click', () => flash(resume, '이력서를 준비하고 있어요'));

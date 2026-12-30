@@ -43,7 +43,6 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   line-height: 1.5;
   text-decoration: none;
 }
-.btn-blue { color: var(--blue); }
 .btn-fill { background: var(--blue); color: #FFFFFF; }
 .btn-fill:hover { color: #FFFFFF; opacity: .85; }
 
