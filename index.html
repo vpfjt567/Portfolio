@@ -1,18 +1,268 @@
 <!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#183D32" />
-    <meta name="description" content="고객을 이해하고, 데이터와 기술을 활용해 더 나은 상품과 서비스의 가치를 설계하는 기획자 포트폴리오." />
-    <title>최병일 | 포트폴리오</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="ko" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최병일 포트폴리오</title>
+<meta name="description" content="기획으로 시작해, 끝까지 실현시키는 개발자 최병일의 포트폴리오입니다.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<!-- script.js를 못 불러오면 등장 효과 없이 내용을 그대로 보여 준다 -->
+<script src="script.js?v=6" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="섹션 이동">
+  <a href="#top" data-section="hero" aria-current="location">Home</a>
+  <a href="#about" data-section="about">About</a>
+  <a href="#projects" data-section="projects">Project</a>
+  <a href="#skills" data-section="skills">Skills</a>
+  <a class="nav-wide" href="#education" data-section="education">Education</a>
+  <a href="#experience" data-section="experience">Experience</a>
+  <a href="#contact" data-section="contact">Contact</a>
+</nav>
+<main>
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-hello" data-in="1">안녕하세요, <strong class="blue">최병일</strong>입니다.</p>
+    <h1 data-in="2">기획으로 시작해,<br>끝까지 <span class="blue">실현시키는</span> 개발자입니다.</h1>
+    <p class="hero-sub" data-in="3">여러 고객 경험으로 사용자를 생각하는 개발자입니다.</p>
+    <a class="btn btn-fill" data-in="4" href="https://github.com/vpfjt567" target="_blank" rel="noopener">GitHub →</a>
+  </div>
+  <nav class="hero-nav" aria-labelledby="my-project">
+    <h2 id="my-project" data-in="5">MY PROJECT</h2>
+    <div class="bar" data-in="5"></div>
+    <a class="row" data-in="6" href="#p1"><span class="row-text"><strong>Drewary</strong><span>팀장 · AI/LLM</span></span><span class="row-num">01</span></a>
+    <a class="row" data-in="7" href="#p2"><span class="row-text"><strong>5tory</strong><span>릴스 기획·개발</span></span><span class="row-num">02</span></a>
+    <a class="row" data-in="8" href="#p3"><span class="row-text"><strong>SC (Skin Care)</strong><span>팀장 · ResNet18 모델</span></span><span class="row-num">03</span></a>
+    <a class="row" data-in="9" href="#p4"><span class="row-text"><strong>perenni</strong><span>기획 참여 · UI/UX 구현</span></span><span class="row-num">04</span></a>
+  </nav>
+</section>
+
+<!-- 2. About -->
+<section class="about" id="about">
+  <div class="title"><h2>ABOUT</h2><div class="bar"></div></div>
+  <svg class="about-line" aria-hidden="true" viewBox="0 0 1280 1040" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M180 240H1000C1130 240 1130 500 1000 500H220C90 500 90 790 220 790H800"/></svg>
+  <div class="about-items">
+    <div class="about-item about-a reveal">
+      <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+      <strong class="about-name">고객 경험</strong>
+      <span class="about-key">사람의 입장에서 먼저 생각합니다.</span>
+      <span class="about-desc">서비스직에서 여러 사람을 상대하며, 같은 상황에서도 원하는 것은 서로 다르다는 것을 배웠습니다. 기획할 때도 사용하는 사람에게 필요한 것부터 살핍니다.</span>
+    </div>
+    <div class="about-item about-b reveal">
+      <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <strong class="about-name">소통</strong>
+      <span class="about-key">팀이 같은 방향을 보게 합니다.</span>
+      <span class="about-desc">두 번의 팀장 경험을 통해 진행 상황을 나누고 의견을 맞추는 일이 중요하다는 것을 알았습니다. 서로의 생각을 듣고 조율하며 함께 완성합니다.</span>
+    </div>
+    <div class="about-item about-c reveal">
+      <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>
+      <strong class="about-name">실행력</strong>
+      <span class="about-key">생각에서 멈추지 않고, 먼저 움직입니다.</span>
+      <span class="about-desc">세 번이나 해결하지 못하고 돌아간 고객의 반품 문제를 먼저 맡았습니다. 고객, 매장, 본사의 의견을 조율해 끝까지 해결했습니다.</span>
+    </div>
+    <div class="about-end reveal">
+      <strong>최병일</strong>
+      <span>쓰는 사람이 편한 서비스를 기획하고 싶습니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Projects -->
+<section class="projects" id="projects">
+  <div class="title"><h2>PROJECT</h2><div class="bar"></div></div>
+  <div class="project-list">
+
+    <article class="project" id="p1">
+      <div class="shots reveal">
+        <img class="shot-pc" src="images/drewary-pc.jpg" width="1100" height="688" alt="Drewary 화면">
+        <img class="shot-mobile" src="images/drewary-mobile.jpg" width="300" height="654" alt="Drewary 모바일 화면">
+      </div>
+      <div class="project-text reveal">
+        <h3>Drewary</h3>
+        <p class="lead">일기를 쓰면 AI가 그림 한 장으로 남겨 주는 AI 그림일기 서비스</p>
+        <p class="small">2026.12.2 ~ 12.30 · 4명</p>
+        <p class="role"><strong>내 역할</strong>팀장 · AI/LLM<br>이미지 생성 프롬프트 설계·최적화, 그림일기·주간 4컷 만화 생성 구현</p>
+        <p class="small">React, Vite, Tailwind CSS, Redux Toolkit, FastAPI, SQLAlchemy, Supabase(PostgreSQL·pgvector), OpenAI API, LangChain, FLUX-2-Klein, Docker, Render</p>
+        <div class="links">
+          <a class="btn btn-fill" href="https://drawry-frontend.onrender.com/login" target="_blank" rel="noopener">Show</a>
+          <a class="btn" href="https://github.com/vpfjt567/Drawry" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/vpfjt567/Drawry/blob/main/%EB%93%9C%EB%A3%A8%EC%96%B4%EB%A6%AC(Drewary)%20%EC%B5%9C%EC%A2%85%20%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.pptx%20(2).pdf" target="_blank" rel="noopener">PPT</a>
+        </div>
+        <p class="howto">로그인 후 일기를 쓰면 그림을 생성해 저장</p>
+      </div>
+    </article>
+
+    <article class="project flip" id="p2">
+      <div class="shots reveal">
+        <img class="shot-pc" src="images/5tory-pc.jpg" width="1100" height="688" alt="5tory 화면">
+        <img class="shot-mobile" src="images/5tory-mobile.jpg" width="300" height="655" alt="5tory 모바일 화면">
+      </div>
+      <div class="project-text reveal">
+        <h3>5tory</h3>
+        <p class="lead">사용자 간 소통에 초점을 둔 SNS 서비스</p>
+        <p class="small">2026.9.17 ~ 10.8 · 5명</p>
+        <p class="role"><strong>내 역할</strong>릴스 기획·개발</p>
+        <p class="small">Python, Flask, Jinja, SQLAlchemy, Bootstrap, OpenCV, Git</p>
+        <div class="links">
+          <a class="btn btn-fill" href="https://story-1-0.onrender.com" target="_blank" rel="noopener">Show</a>
+          <a class="btn" href="https://github.com/vpfjt567/story" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/vpfjt567/story/blob/main/5tory_SNS_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EA%B8%B0%EB%B3%B8_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C.pptx.pdf" target="_blank" rel="noopener">PPT</a>
+        </div>
+        <p class="howto">체험 계정 seed_music_ian / 1234 로 로그인</p>
+      </div>
+    </article>
+
+    <article class="project" id="p3">
+      <div class="shots reveal">
+        <img class="shot-pc" src="images/sc-pc.jpg" width="1100" height="688" alt="SC (Skin Care) 화면">
+        <img class="shot-mobile" src="images/sc-mobile.jpg" width="300" height="650" alt="SC (Skin Care) 모바일 화면">
+      </div>
+      <div class="project-text reveal">
+        <h3>SC (Skin Care)</h3>
+        <p class="lead">15개 클래스의 피부종양을 분류하는 딥러닝 프로젝트</p>
+        <p class="small">2026.11.2 ~ 12.1 · 4명</p>
+        <p class="role"><strong>내 역할</strong>팀장 · ResNet18 모델</p>
+        <p class="small">Python, Scikit-learn, Pandas, Matplotlib, Colab</p>
+        <div class="links">
+          <a class="btn btn-fill" href="https://skincareteamproject-pfxnt35qnxxw5fw7jwwjjn.streamlit.app/" target="_blank" rel="noopener">Show</a>
+          <a class="btn" href="https://github.com/vpfjt567/Skin_Care_team_project" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/vpfjt567/Skin_Care_team_project/blob/main/%ED%94%BC%EB%B6%80%EC%A2%85%EC%96%91_%EB%B6%84%EB%A5%98_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EB%B0%9C%ED%91%9C.pdf" target="_blank" rel="noopener">PPT</a>
+        </div>
+        <p class="howto">피부 질환 이미지를 올리면 결과를 확인</p>
+      </div>
+    </article>
+
+    <article class="project flip" id="p4">
+      <div class="shots reveal">
+        <img class="shot-pc" src="images/perenni-pc.jpg" width="1100" height="688" alt="perenni 화면">
+        <img class="shot-mobile" src="images/perenni-mobile.jpg" width="300" height="656" alt="perenni 모바일 화면">
+      </div>
+      <div class="project-text reveal">
+        <h3>perenni</h3>
+        <p class="lead">신화 컨셉의 실버 주얼리 인터넷 쇼핑몰</p>
+        <p class="small">개인 프로젝트</p>
+        <p class="role"><strong>내 역할</strong>기획 참여 · 카페24를 통한 서비스 UI/UX 구현</p>
+        <p class="small">HTML5, CSS3, JavaScript, Node.js, FileZilla</p>
+        <div class="links">
+          <a class="btn btn-fill" href="https://perenni.co.kr/" target="_blank" rel="noopener">Show</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 4. Skills -->
+<section class="skills" id="skills">
+  <div class="title"><h2>SKILLS</h2><div class="bar"></div></div>
+  <div class="skill-grid">
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span><h3>기획·협업</h3></div>
+      <ul class="tags"><li>GitHub</li><li>SourceTree</li><li>Confluence</li><li>Figma</li></ul>
+    </div>
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Frontend</h3></div>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Jinja</li><li>React</li><li>Vite</li></ul>
+    </div>
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span><h3>Backend</h3></div>
+      <ul class="tags"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>FastAPI</li></ul>
+    </div>
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6M2 12v3M22 12v3"/></svg></span><h3>AI·Data</h3></div>
+      <ul class="tags"><li>ResNet18</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>OpenCV</li><li>OpenAI API</li><li>LLM</li></ul>
+    </div>
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h3>Database</h3></div>
+      <ul class="tags"><li>SQLite</li><li>Supabase</li><li>PostgreSQL</li><li>MySQL</li></ul>
+    </div>
+    <div class="skill reveal">
+      <div class="skill-box"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></span><h3>Tools</h3></div>
+      <ul class="tags"><li>Git</li><li>Google Colab</li><li>Docker</li><li>Render</li><li>VS Code</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="education" id="education">
+  <div class="title"><h2>EDUCATION</h2><div class="bar"></div></div>
+  <div class="edu-body">
+    <div class="edu-text">
+      <p class="edu-kind">K-디지털 트레이닝</p>
+      <h3>기업맞춤형 AI+X 융복합 인재 양성 과정 <span class="edu-tag">수료</span></h3>
+      <p class="edu-org">(주)한국능률협회컨설팅</p>
+    </div>
+    <div class="edu-days">
+      <p class="edu-count"><span id="edu-number">104</span><span class="edu-unit">일</span></p>
+      <p class="edu-period">2026.08 ~ 2027.01</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Experience -->
+<section class="experience" id="experience">
+  <div class="title"><h2>EXPERIENCE</h2><div class="bar"></div></div>
+  <div class="timeline">
+    <div class="timeline-line reveal" aria-hidden="true"></div>
+    <article class="job reveal">
+      <span class="dot" aria-hidden="true"></span>
+      <p class="period">1년 1개월</p>
+      <div class="logo"><img src="images/logo-zara.png" height="44" alt="ZARA 로고"></div>
+      <h3>자라</h3>
+      <p class="position">캐셔 (CA)</p>
+      <ul class="tags"><li>결제·현금 관리</li><li>고객 컴플레인 응대</li><li>타 매장 연락</li></ul>
+      <p class="case">세 번 방문하고도 해결하지 못한 고객의 반품 문제를 먼저 맡아, 고객·매장·본사의 의견을 조율해 해결</p>
+      <p class="result">문제를 미루지 않고 먼저 움직입니다.</p>
+    </article>
+    <article class="job reveal">
+      <span class="dot" aria-hidden="true"></span>
+      <p class="period">4개월</p>
+      <div class="logo"><img src="images/logo-shinsegae-lnb.png" height="96" alt="신세계L&amp;B 로고"></div>
+      <h3>신세계L&amp;B</h3>
+      <p class="position">와인 파트너</p>
+      <ul class="tags"><li>와인 상담·추천</li><li>재고 관리</li><li>판촉 행사</li></ul>
+      <p class="case">품종·산지·페어링을 따로 공부해 고객 상담에 활용</p>
+      <p class="result">상대가 원하는 것에 맞춰 설명합니다.</p>
+    </article>
+    <article class="job reveal">
+      <span class="dot" aria-hidden="true"></span>
+      <p class="period">1년 1개월</p>
+      <div class="logo"><img src="images/logo-emart.png" height="36" alt="E-MART 로고"></div>
+      <h3>이마트</h3>
+      <p class="position">파트너</p>
+      <ul class="tags"><li>냉동·가공·대체식품 진열</li><li>재고·발주</li><li>유통기한 관리</li></ul>
+      <p class="case">나이와 경력 차이가 큰 동료들과 먼저 듣고 조율하며 협업</p>
+      <p class="result">다른 입장에서도 합의점을 찾습니다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 6. Contact -->
+<section class="contact" id="contact">
+  <div class="title"><h2>CONTACT</h2><div class="bar"></div></div>
+  <div class="contact-body reveal">
+    <p class="contact-main">기획한 것을 끝까지 <span class="blue">실현시키겠습니다.</span></p>
+    <p class="contact-sub">함께 만들 기회를 기다립니다.</p>
+    <div class="contact-mail">
+      <a href="mailto:vpfjt567@naver.com">vpfjt567@naver.com</a>
+      <button type="button" id="copy-mail" aria-live="polite">이메일 복사</button>
+    </div>
+    <div class="contact-links">
+      <a class="btn btn-fill" href="https://github.com/vpfjt567" target="_blank" rel="noopener">GitHub →</a>
+      <!-- 이력서 연결: PDF를 이 폴더에 넣고, 아래 button을
+           <a class="btn btn-blue" href="파일이름.pdf" download>이력서 PDF 받기 ↓</a> 로 바꾸면 됩니다. -->
+      <button type="button" class="btn btn-blue" id="resume" aria-live="polite">이력서 PDF 받기 ↓</button>
+      <a class="btn" href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
 </html>
