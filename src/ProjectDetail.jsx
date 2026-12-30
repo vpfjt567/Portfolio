@@ -58,6 +58,53 @@ function Reveal({ children, className = "" }) {
   return <div ref={ref} className={className}>{children}</div>;
 }
 
+function Planning({ items }) {
+  if (!items?.length) return null;
+  return <Reveal><section className="pd-section">
+    <SectionTitle label="PLANNING" title="기획"/>
+    <div className="pd-bento">{items.map((item, i) =>
+      <Card key={i}><span className="pd-card-number">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{item.title}</h3><p>{item.text}</p></Card>
+    )}</div>
+  </section></Reveal>;
+}
+
+function RoleGroups({ groups }) {
+  if (!groups?.length) return null;
+  return <Reveal><section className="pd-section">
+    <SectionTitle label="MY ROLE" title="기획과 개발"/>
+    <div className="pd-role-grid">{groups.map((group, i) =>
+      <Card key={i}><span className="pd-card-number">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{group.title}</h3><ul>{group.items.map((item, j) => <li key={j}>{item}</li>)}</ul>
+      </Card>
+    )}</div>
+  </section></Reveal>;
+}
+
+function TeamWorkflow({ steps, collaboration }) {
+  if (!steps?.length && !collaboration?.length) return null;
+  return <Reveal><section className="pd-section">
+    <SectionTitle label="TEAM WORKFLOW" title="팀 협업과 일정"/>
+    {steps?.length > 0 && <ol className="pd-team-timeline">{steps.map((step, i) =>
+      <li key={i}><span>{String(i + 1).padStart(2, "0")}</span><h3>{step.title}</h3>
+        {step.date && <p>{step.date}</p>}</li>
+    )}</ol>}
+    {collaboration?.length > 0 && <div className="pd-collab">{collaboration.map((step, i) =>
+      <Card key={i}><span className="pd-card-number">{String(i + 1).padStart(2, "0")}</span><h3>{step}</h3></Card>
+    )}</div>}
+  </section></Reveal>;
+}
+
+function DataFlow({ items }) {
+  if (!items?.length) return null;
+  return <Reveal><section className="pd-section">
+    <SectionTitle label="DATA CONNECTION" title="화면과 데이터 연결"/>
+    <ol className="pd-data-flow">{items.map((item, i) =>
+      <li key={i}><span>{String(i + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+    )}</ol>
+  </section></Reveal>;
+}
+
 function Flow({ steps }) {
   const ref = useRef(null);
   useScrollProgress(ref);
@@ -69,7 +116,7 @@ function Flow({ steps }) {
   </section></Reveal>;
 }
 
-function Contributions({ items }) {
+function Contributions({ items, tags }) {
   const ref = useRef(null);
   useEffect(() => {
     const list = ref.current;
@@ -91,7 +138,8 @@ function Contributions({ items }) {
   return <section className="pd-section">
     <SectionTitle label="MY CONTRIBUTION" title="주요 기여"/>
     <div className="pd-contributions" ref={ref}>{items.map((item, i) => <Card key={i} style={{ "--index": Math.min(i, 5) }}>
-      <span className="pd-card-number">{String(i+1).padStart(2, "0")}</span><h3>{item}</h3>
+      <span className="pd-card-number">{String(i+1).padStart(2, "0")}</span>
+      {tags?.[i] && <Tag>{tags[i]}</Tag>}<h3>{item}</h3>
     </Card>)}</div>
   </section>;
 }
@@ -117,13 +165,23 @@ function Gallery({ images }) {
       touch.current = null;
     }}>
     <SectionTitle label="GALLERY" title="화면 갤러리"/>
-    <figure><img src={current.image} alt={current.caption || "프로젝트 화면"}/>
+    <figure>{current.image
+      ? <img src={current.image} alt={current.caption || "프로젝트 화면"}/>
+      : <div className="pd-gallery-placeholder">화면 이미지 확인 필요</div>}
       {current.caption && <figcaption aria-live="polite">{current.caption}</figcaption>}</figure>
     {images.length > 1 && <div className="pd-gallery-controls">
       <button onClick={() => move(-1)} disabled={index === 0} aria-label="이전 화면">←</button>
       <span aria-live="polite">{index + 1} / {images.length}</span>
       <button onClick={() => move(1)} disabled={index === images.length - 1} aria-label="다음 화면">→</button>
     </div>}
+  </section></Reveal>;
+}
+
+function Reflection({ text }) {
+  if (!text) return null;
+  return <Reveal><section className="pd-section pd-reflection">
+    <SectionTitle label="RETROSPECTIVE" title="돌아보며"/>
+    <Card><p className="pd-reflection-copy">{text}</p></Card>
   </section></Reveal>;
 }
 
@@ -140,13 +198,11 @@ export default function ProjectDetail({ project, image, previous, next, back, op
   useScrollProgress(pageRef, "page");
   const heroImage = project.heroImage || image;
   const overview = [
-    ...(project.summary ? [{ title: "프로젝트 개요", text: project.summary }] : []),
-    ...(project.role ? [{ title: "담당 역할", text: project.role }] : []),
-    ...(project.category ? [{ title: "프로젝트 분야", text: project.category }] : []),
+    ...((project.overview?.length || !project.summary) ? [] : [{ title: "프로젝트 개요", text: project.summary }]),
     ...(project.overview || [])
   ].filter(item => item?.text);
   const flow = (project.flow || []).filter(Boolean);
-  const gallery = (project.gallery || []).filter(item => item?.image);
+  const gallery = (project.gallery || []).filter(item => item?.image || item?.caption);
   const technologies = Array.isArray(project.stack) ? project.stack : (project.stack || "").split(" · ").filter(Boolean);
   return <main className="pd-page" ref={pageRef}>
     <div className="pd-progress" aria-hidden="true"/>
@@ -154,9 +210,13 @@ export default function ProjectDetail({ project, image, previous, next, back, op
       <div className="pd-container">
         <button className="pd-back" onClick={back}>← ALL PROJECTS</button>
         <span className="pd-label">{project.number} / {project.category}</span>
-        <h1>{project.name}</h1>
-        <p className="pd-slogan">{project.title}</p>
+        <h1>{project.detailName || project.name}</h1>
+        <p className="pd-slogan">{project.detailSummary || project.title}</p>
         {project.role && <div className="pd-role"><span>MY ROLE</span><b>{project.role}</b></div>}
+        {(project.team || project.period) && <dl className="pd-hero-meta">
+          {project.team && <div><dt>TEAM</dt><dd>{project.team}</dd></div>}
+          {project.period && <div><dt>PERIOD</dt><dd>{project.period}</dd></div>}
+        </dl>}
         {heroImage && <div className="pd-hero-image">
           <div className="pd-browser" aria-hidden="true"><i/><i/><i/><span>{project.name}</span></div>
           <img src={heroImage} alt={`${project.name} 서비스 화면`}/>
@@ -168,13 +228,20 @@ export default function ProjectDetail({ project, image, previous, next, back, op
         <SectionTitle label="OVERVIEW" title="프로젝트 개요"/>
         <div className="pd-bento">{overview.map((item, i) => <Card key={i}><h3>{item.title}</h3><p>{item.text}</p></Card>)}</div>
       </section></Reveal>}
+      <Planning items={project.planning}/>
       {!!flow.length && <Flow steps={flow}/>}
-      {!!project.contribution?.length && <Contributions items={project.contribution}/>}
+      <RoleGroups groups={project.roleGroups}/>
+      <DataFlow items={project.dataFlow}/>
+      <TeamWorkflow steps={project.teamWorkflow} collaboration={project.collaboration}/>
+      {!!project.contribution?.length && <Contributions items={project.contribution} tags={project.contributionTags}/>}
       {!!gallery.length && <Gallery key={project.id} images={gallery}/>}
       {!!technologies.length && <Reveal><section className="pd-section">
         <SectionTitle label="TECHNOLOGY" title="사용 기술"/>
-        <Card><div className="pd-tags">{technologies.map(tag => <Tag key={tag}>{tag}</Tag>)}</div></Card>
+        <Card><div className="pd-tags">{technologies.map(tag => <Tag key={tag}>{tag}</Tag>)}</div>
+          {!!project.technologyNotes?.length && <ul className="pd-tech-notes">{project.technologyNotes.map((note, i) => <li key={i}>{note}</li>)}</ul>}
+        </Card>
       </section></Reveal>}
+      <Reflection text={project.retrospective}/>
       {project.insight && <Outcome insight={project.insight} highlight={project.highlight}/>}
       {previous && <button className="pd-previous" onClick={() => openProject(previous)}>← 이전 프로젝트 / {previous.name}</button>}
     </div>

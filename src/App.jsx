@@ -15,12 +15,35 @@ export const projects = [
   },
   {
     id: "5tory", number: "02", name: "5tory", category: "DIGITAL SERVICE",
-    title: "콘텐츠 생성부터 상호작용까지 연결하는 SNS",
-    summary: "사용자가 게시물과 짧은 영상 콘텐츠를 공유하고 서로 반응할 수 있도록 구성한 SNS 프로젝트.",
-    role: "Reels Feature Development",
-    contribution: ["릴스 영상 업로드 기능 구현", "썸네일 및 영상 설명 정보 관리", "업로드된 영상 재생 기능 구현", "좋아요 및 댓글 기능 구현", "담당 기능에 필요한 데이터베이스 및 프론트엔드 작업"],
-    insight: "사용자가 경험하는 화면뿐 아니라 기능을 뒷받침하는 데이터 구조까지 이해해야 서비스의 전체 흐름을 설계할 수 있다는 점을 경험했습니다. 기능을 더 깊이 이해하기 위해 직접 릴스 콘텐츠를 제작해 이용 흐름도 살펴봤습니다.",
-    stack: "Python · Flask · SQLAlchemy · SQLite · JavaScript"
+    title: "사용자 간 소통에 초점을 둔 SNS 서비스",
+    summary: "릴스의 콘텐츠 생성과 소비 흐름을 기획하고 구현했습니다.",
+    role: "릴스(Reels) 기획·개발",
+    detailName: "5tory | 사용자 간 소통에 초점을 둔 SNS 서비스",
+    detailSummary: "콘텐츠에 대한 반응이 다시 서비스 화면과 데이터로 이어지는 SNS",
+    team: "5명 협업",
+    period: "9/17–10/8 (4주)",
+    overview: [
+      { title: "배경", text: "데이터베이스 관리를 요구하는 프로젝트에서, 데이터를 저장하는 데 그치지 않고 사용자 간 상호작용으로 계속 생성·변화하는 서비스를 만들고자 했습니다. 데이터 변화가 사용자 경험과 화면에 연결되는 구조를 직접 다루기 위해 SNS를 주제로 선정했습니다." }
+    ],
+    planning: [
+      { title: "대상 사용자", text: "짧은 영상을 즐기고 빠른 반응과 소통을 선호하는 대학생 (팀 기획)" },
+      { title: "핵심 니즈", text: "짧은 시간에 재미있는 영상을 발견하고 친구와 소통" },
+      { title: "릴스 흐름", text: "접속 → 데이터 조회 → 화면 출력 → 사용자 상호작용 → 데이터 반영" }
+    ],
+    contribution: ["세로형 숏폼 영상 재생", "릴스 업로드·수정·삭제 및 썸네일·캡션 관리", "좋아요와 댓글 기능", "작성자 프로필 연동", "모바일 대응 반응형 UI"],
+    contributionTags: ["개발", "개발", "개발", "개발", "개발"],
+    gallery: [
+      { image: import.meta.env.BASE_URL + "images/5tory-reels-pc.png", caption: "릴스 PC 화면 — 세로형 영상과 반응 정보를 한 화면에서 확인" },
+      { image: import.meta.env.BASE_URL + "images/5tory-reels-mobile.png", caption: "릴스 모바일 화면 — 모바일 화면에 맞춘 세로형 영상 경험" }
+    ],
+    technologyNotes: [
+      "OpenCV는 업로드 영상의 프레임 수와 FPS를 읽어 재생 시간을 계산하는 데 사용했습니다.",
+      "릴스 데이터는 SQLAlchemy 모델로 관리합니다. 로컬 기본 설정은 SQLite이며 Render 설정은 PostgreSQL DATABASE_URL을 연결합니다.",
+      "영상과 썸네일 업로드는 Supabase Storage 환경 변수가 있으면 signed upload를 사용하고, 로컬 설정에서는 파일시스템에 저장합니다. 실제 배포 환경의 Storage 설정은 [확인 필요]입니다.",
+      "Dockerfile과 Render Docker runtime 설정을 확인했습니다."
+    ],
+    retrospective: "초기 기획이 부족하면 개발 과정에서 잦은 수정과 재작업이 생긴다는 점을 느꼈습니다. 개발 전 충분히 설계하고 팀원 간 의견을 조율하는 과정이 중요하다고 배웠습니다.",
+    stack: "Python · Flask · Jinja · SQLAlchemy · Bootstrap · OpenCV · Git · SQLite · PostgreSQL · Supabase Storage · Docker"
   },
   {
     id: "skin", number: "03", name: "AI Skin Analysis", category: "AI & DATA",
@@ -74,7 +97,7 @@ function SectionHeading({ eyebrow, title, text }) {
 }
 
 // Set a project image URL here when a screenshot is available.
-const projectImages = { drawry: import.meta.env.BASE_URL + "images/drawry.png", "5tory": import.meta.env.BASE_URL + "images/5tory.png", skin: import.meta.env.BASE_URL + "images/ai-skin-analysis.png", perenni: import.meta.env.BASE_URL + "images/perenni.png" };
+const projectImages = { drawry: import.meta.env.BASE_URL + "images/drawry.png", "5tory": import.meta.env.BASE_URL + "images/5tory-reels-pc.png", skin: import.meta.env.BASE_URL + "images/ai-skin-analysis.png", perenni: import.meta.env.BASE_URL + "images/perenni.png" };
 
 function ProjectVisual({ project }) {
   const src = projectImages[project.id];
@@ -90,7 +113,7 @@ function ProjectVisual({ project }) {
 // Only verified project details are shown. Fill these fields when results are available.
 const projectNotes = {
   drawry: { problem: "일기 원문에 없는 사건이나 감정이 생성될 수 있는 문제", solution: "일기 분석과 생성 제약 조건을 설계해 개인화된 이미지와 주간 4컷 만화로 연결했습니다." },
-  "5tory": { problem: "[입력 필요]", solution: "릴스 업로드, 재생, 좋아요와 댓글 기능을 구현했습니다." },
+  "5tory": { problem: "[입력 필요]", solution: "릴스 콘텐츠의 등록·재생·반응 기능을 구현했습니다." },
   skin: { problem: "[입력 필요]", solution: "ResNet 기반 이미지 분류 모델을 학습하고 성능을 분석했습니다." },
   perenni: { problem: "[입력 필요]", solution: "Cafe24 SmartDesign에서 상품 카테고리와 컬렉션 구조를 반영했습니다." }
 };
