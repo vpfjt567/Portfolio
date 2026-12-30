@@ -22,7 +22,7 @@ function drawLine() {
 }
 
 /* 상단 메뉴: 지금 보고 있는 섹션을 표시한다 */
-const navLinks = [...document.querySelectorAll('.site-nav a')];
+const navLinks = [...document.querySelectorAll('.site-nav a[data-section]')];
 const sections = navLinks.map(link => document.querySelector('.' + link.dataset.section));
 function markCurrent() {
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;

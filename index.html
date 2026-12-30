@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>최병일 포트폴리오</title>
+<title>최병일 | 포트폴리오</title>
 <meta name="description" content="기획으로 시작해, 끝까지 실현시키는 개발자 최병일의 포트폴리오입니다.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 <!-- script.js를 못 불러오면 등장 효과 없이 내용을 그대로 보여 준다 -->
-<script src="script.js?v=7" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="script.js?v=8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <nav class="site-nav" aria-label="섹션 이동">
-  <a href="#top" data-section="hero" aria-current="location">Home</a>
+  <a class="brand" href="#top" aria-label="cbiportfolio 맨 위로">
+    <picture><source media="(max-width: 800px)" srcset="images/logo-cbi.svg"><img src="images/logo-cbiportfolio.svg" alt=""></picture>
+  </a>
+  <a class="nav-home" href="#top" data-section="hero" aria-current="location">Home</a>
   <a href="#about" data-section="about">About</a>
   <a href="#projects" data-section="projects">Project</a>
   <a href="#skills" data-section="skills">Skills</a>
