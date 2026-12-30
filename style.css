@@ -461,3 +461,7 @@ main > section { scroll-margin-top: var(--nav); }
   .site-nav a { font-size: clamp(11px, 3.5vw, 15px); }
   .brand img { height: 30px; }
 }
+
+/* Hero 프로젝트 아이콘 */
+.row-icon { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 16px; }
+@media (max-width: 640px) { .row-icon { width: 54px; height: 54px; border-radius: 14px; } }
