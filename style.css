@@ -5,6 +5,9 @@
   --bg-blue: #E6ECF8;
   --line: #C3CFEA;
   --nav: 60px;
+  --bg-about: #DCE5F6;
+  /* 섹션 위아래 여백: 모든 섹션이 이 값 하나를 같이 쓴다 */
+  --gap: 88px;
 }
 
 /* ---------- 공통 ---------- */
@@ -157,10 +160,11 @@ main > section { scroll-margin-top: var(--nav); }
 @keyframes side { from { opacity: 0; translate: 40px 0; } }
 
 /* ---------- 2. About ---------- */
-.about { position: relative; height: 1040px; max-width: 1120px; margin: 0 auto; padding-top: 40px; }
+.about { padding: var(--gap) 0; background: var(--bg-about); }
+.about-inner { position: relative; height: 935px; max-width: 1120px; margin: 0 auto; }
 .about-line {
   position: absolute;
-  inset: 0;
+  inset: -40px 0 auto;
   width: 100%;
   height: 1040px;
   fill: none;
@@ -178,18 +182,18 @@ main > section { scroll-margin-top: var(--nav); }
   gap: 10px;
 }
 /* 아이콘 중심이 화면 너비와 관계없이 선 위에 오도록 계산 */
-.about-a { left: calc(14.063% - 40px); top: 200px; width: 44%; }
-.about-b { left: calc(65.625% - 40px); top: 460px; width: 36%; }
-.about-c { left: calc(14.063% - 40px); top: 750px; width: 44%; }
+.about-a { left: calc(14.063% - 40px); top: 160px; width: 44%; }
+.about-b { left: calc(65.625% - 40px); top: 420px; width: 36%; }
+.about-c { left: calc(14.063% - 40px); top: 710px; width: 44%; }
 .about-name { font-size: 28px; }
 .about-key { font-size: 19px; font-weight: 700; color: var(--blue); }
 .about-desc { font-size: 17px; line-height: 1.7; }
-.about-end { position: absolute; left: 64.844%; top: 758px; width: 35%; display: flex; flex-direction: column; gap: 12px; }
+.about-end { position: absolute; left: 64.844%; top: 718px; width: 35%; display: flex; flex-direction: column; gap: 12px; }
 .about-end strong { font-size: 48px; line-height: 64px; color: var(--blue); }
 .about-end span { font-size: 19px; line-height: 1.6; font-weight: 700; }
 
 /* ---------- 3. Projects ---------- */
-.projects { padding: 40px 8% 80px; overflow-x: clip; }
+.projects { padding: var(--gap) 8%; overflow-x: clip; }
 .projects .title { margin-bottom: 64px; }
 .project-list { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px; }
 .project { display: flex; align-items: center; gap: 64px; scroll-margin-top: calc(var(--nav) + 32px); }
@@ -228,7 +232,7 @@ main > section { scroll-margin-top: var(--nav); }
 .howto { font-size: 16px; color: #44495A; }
 
 /* ---------- 4. Skills ---------- */
-.skills { padding: 40px 7% 64px; }
+.skills { padding: var(--gap) 7%; }
 .skills .title { margin-bottom: 56px; }
 .skill-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; }
 .skill { display: flex; gap: 24px; }
@@ -248,7 +252,7 @@ main > section { scroll-margin-top: var(--nav); }
 .skill .tags { align-self: center; flex-direction: column; align-items: flex-start; font-size: 16px; line-height: 21px; }
 
 /* ---------- Education ---------- */
-.education { min-height: 440px; padding: 40px 7% 64px; background: var(--bg-blue); }
+.education { padding: var(--gap) 7%; background: var(--bg-blue); }
 .education .title { margin-bottom: 48px; }
 .edu-body {
   position: relative;
@@ -301,7 +305,7 @@ main > section { scroll-margin-top: var(--nav); }
 .js .education:not(.play) .edu-text, .js .education:not(.play) .edu-days { opacity: 0; translate: 0 32px; }
 
 /* ---------- 5. Experience ---------- */
-.experience { padding: 40px 7% 64px; }
+.experience { padding: var(--gap) 7%; }
 .experience .title { margin-bottom: 56px; }
 .timeline { position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; }
 .timeline-line { position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--line); }
@@ -326,7 +330,7 @@ main > section { scroll-margin-top: var(--nav); }
 .js .job:not(.in) > .logo { translate: none; scale: .6; }
 
 /* ---------- 6. Contact ---------- */
-.contact { min-height: 640px; padding: 40px 7% 56px; background: var(--bg-blue); text-align: center; }
+.contact { padding: var(--gap) 7%; background: var(--bg-blue); text-align: center; }
 .contact .title { margin-bottom: 64px; }
 .contact-body { display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .contact-main { font-size: 36px; font-weight: 700; line-height: 1.5; }
@@ -361,7 +365,8 @@ main > section { scroll-margin-top: var(--nav); }
   .project { gap: 40px; }
 
   /* About: S자 선 대신 왼쪽 세로선, 한 줄로 쌓기 */
-  .about { height: auto; max-width: none; padding: 40px 7% 64px; }
+  .about { padding: var(--gap) 7%; }
+  .about-inner { height: auto; max-width: none; }
   .about-line { display: none; }
   .about-items { position: relative; max-width: 640px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 48px; }
   .about-items::before { content: ''; position: absolute; left: 38.5px; top: 40px; bottom: 32px; width: 3px; border-radius: 3px; background: var(--blue); }
@@ -388,7 +393,6 @@ main > section { scroll-margin-top: var(--nav); }
 
 @media (max-width: 740px) {
   .site-nav { gap: 26px; }
-  .education { min-height: 0; }
   .edu-body { flex-direction: column; align-items: flex-start; gap: 32px; padding: 32px 0; }
   .edu-days { border-left: 0; padding-left: 0; }
   #edu-number { min-width: 0; }
@@ -402,7 +406,7 @@ main > section { scroll-margin-top: var(--nav); }
 }
 
 @media (max-width: 640px) {
-  :root { --nav: 52px; }
+  :root { --nav: 52px; --gap: 72px; }
   .site-nav .nav-wide { display: none; }
   .site-nav { gap: clamp(9px, 3.2vw, 24px); }
   .site-nav a { font-size: clamp(12px, 3.8vw, 16px); }
@@ -425,7 +429,7 @@ main > section { scroll-margin-top: var(--nav); }
   .about-end strong { font-size: 40px; line-height: 52px; }
   .about-end span { font-size: 17px; }
 
-  .projects { padding: 40px 7% 72px; }
+  .projects { padding-inline: 7%; }
   .projects .title { margin-bottom: 48px; }
   .project-list { gap: 80px; }
   .shots { padding-bottom: 28px; }
@@ -437,7 +441,6 @@ main > section { scroll-margin-top: var(--nav); }
 
   .education h3 { font-size: 23px; }
 
-  .contact { min-height: 0; padding-bottom: 72px; }
   .contact .title { margin-bottom: 48px; }
   .contact-main { font-size: 27px; }
   .contact-links { flex-direction: column; align-self: stretch; align-items: stretch; }
