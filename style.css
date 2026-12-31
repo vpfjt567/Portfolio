@@ -112,7 +112,7 @@ main > section { scroll-margin-top: var(--nav); }
 
 /* ---------- 1. Hero ---------- */
 .hero {
-  min-height: max(800px, 100vh);
+  min-height: max(680px, 84vh);
   padding: 64px 6%;
   display: flex;
   gap: 48px;
@@ -379,8 +379,8 @@ main > section { scroll-margin-top: var(--nav); }
 /* ---------- 폰·작은 태블릿 ---------- */
 @media (max-width: 900px) {
   .hero { min-height: 0; padding: 0; flex-direction: column; align-items: stretch; gap: 0; background: none; }
-  .hero-text { padding: 88px 7% 72px; }
-  .hero-nav { flex: none; padding: 48px 7% 56px; background: var(--bg-blue); }
+  .hero-text { padding: 80px 7% 52px; }
+  .hero-nav { flex: none; padding: 36px 7% 40px; background: var(--bg-blue); }
 
   .project, .project.flip { flex-direction: column; align-items: stretch; gap: 32px; scroll-margin-top: calc(var(--nav) + 24px); }
   .shots, .project-text { flex: none; }
