@@ -5,7 +5,6 @@
   --bg-blue: #E6ECF8;
   --line: #C3CFEA;
   --nav: 60px;
-  --bg-about: #DCE5F6;
   /* 섹션 위아래 여백: 모든 섹션이 이 값 하나를 같이 쓴다 */
   --gap: 88px;
 }
@@ -160,7 +159,7 @@ main > section { scroll-margin-top: var(--nav); }
 @keyframes side { from { opacity: 0; translate: 40px 0; } }
 
 /* ---------- 2. About ---------- */
-.about { padding: var(--gap) 0; background: var(--bg-about); }
+.about { padding: var(--gap) 0; background: var(--bg-blue); }
 .about-inner { position: relative; height: 935px; max-width: 1120px; margin: 0 auto; }
 .about-line {
   position: absolute;
