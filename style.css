@@ -112,7 +112,8 @@ main > section { scroll-margin-top: var(--nav); }
 
 /* ---------- 1. Hero ---------- */
 .hero {
-  min-height: max(680px, 84vh);
+  /* 첫 화면에 About이 보이지 않도록 화면 높이를 꽉 채운다 */
+  min-height: max(680px, 100vh);
   padding: 64px 6%;
   display: flex;
   gap: 48px;
@@ -378,9 +379,9 @@ main > section { scroll-margin-top: var(--nav); }
 
 /* ---------- 폰·작은 태블릿 ---------- */
 @media (max-width: 900px) {
-  .hero { min-height: 0; padding: 0; flex-direction: column; align-items: stretch; gap: 0; background: none; }
-  .hero-text { padding: 80px 7% 52px; }
-  .hero-nav { flex: none; padding: 36px 7% 40px; background: var(--bg-blue); }
+  .hero { min-height: 100vh; min-height: 100svh; padding: 0; flex-direction: column; align-items: stretch; gap: 0; background: none; }
+  .hero-text { flex: 1 0 auto; justify-content: center; padding: 80px 7% 52px; }
+  .hero-nav { flex: 1 0 auto; justify-content: center; padding: 36px 7% 40px; background: var(--bg-blue); }
 
   .project, .project.flip { flex-direction: column; align-items: stretch; gap: 32px; scroll-margin-top: calc(var(--nav) + 24px); }
   .shots, .project-text { flex: none; }
