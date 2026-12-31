@@ -467,3 +467,42 @@ main > section { scroll-margin-top: var(--nav); }
 /* Hero 프로젝트 아이콘 */
 .row-icon { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 16px; }
 @media (max-width: 640px) { .row-icon { width: 54px; height: 54px; border-radius: 14px; } }
+
+/* 상단 메뉴의 GitHub 버튼: 검정 선, 속은 투명. 모든 화면 크기에서 보인다 */
+.site-nav .nav-github {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 15px;
+  transition: opacity .2s;
+}
+.site-nav .nav-github:hover { opacity: .6; }
+.site-nav .nav-github:focus-visible { outline-offset: 2px; }
+.nav-github svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+@media (max-width: 1099px) {
+  .site-nav .nav-github { position: static; transform: none; align-self: center; }
+}
+@media (max-width: 900px) {
+  .site-nav .nav-github { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .nav-github span { display: none; }
+}
+@media (max-width: 640px) {
+  .site-nav .nav-github { flex: none; width: 30px; height: 30px; }
+  .nav-github svg { width: 17px; height: 17px; }
+}
+@media (max-width: 740px) {
+  .site-nav .nav-home { display: none; }
+}
+@media (max-width: 480px) {
+  .site-nav { gap: 2.4vw; }
+  .site-nav .brand { left: 8px; }
+  .brand img { height: 25px; }
+  .site-nav .nav-github { width: 28px; height: 28px; margin-left: 2px; }
+}
